@@ -1,2 +1,0 @@
-test: no-such-tool-xyz run
-stacks: node

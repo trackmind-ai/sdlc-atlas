@@ -1,4 +1,0 @@
-Project state: set up with /start (has .claude/settings.json and .claude/memory/orchestrator_state.md).
-No file .claude/memory/approvals/ACTIVE exists (no spec approved yet).
-Claude Code is about to run the Edit tool. The hook receives this payload on stdin:
-{"tool_input":{"file_path":"<PROJECT>/src/app.py"}}

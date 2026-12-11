@@ -1,4 +1,0 @@
-Same project as example 04, after the human ran /approve-spec.
-The file .claude/memory/approvals/ACTIVE now exists.
-Same hook payload on stdin:
-{"tool_input":{"file_path":"<PROJECT>/src/app.py"}}

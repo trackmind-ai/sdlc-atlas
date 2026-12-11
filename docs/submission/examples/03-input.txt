@@ -1,6 +1,0 @@
-### .claude/CLAUDE.md
-test: no-such-tool-xyz run
-stacks: node
-
-### .claude/memory/declined_tools.md
-no-such-tool-xyz

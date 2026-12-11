@@ -1,5 +1,0 @@
-hook: PreToolUse edit hook #1 (production code, hook 2 of 2)
-exit code: 0  (0 = allowed, 2 = blocked)
-message: tr: warning: an unescaped backslash at end of string is not portable
-tr: warning: an unescaped backslash at end of string is not portable
-tr: warning: an unescaped backslash at end of string is not portable
