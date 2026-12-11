@@ -16,9 +16,14 @@ may contain breaking changes; they will always be called out under **Changed**.
 - Narrowed the project allow list: `npx` is limited to named tools instead of `npx *`, `claude mcp add` to the two QA servers, `pip install` to requirements files and bandit. The `project-permissions` Standard profile matches.
 - A CAPTCHA, MFA or login wall during live QA no longer waits indefinitely: qa-agent asks the developer to complete it by hand and resume, or skip live QA (recorded as `SKIPPED (declined)`, UI not verified). The agent still never solves or bypasses the prompt itself.
 - Before live QA starts (orchestrator Gate 4 and `/quality-check`), the developer is asked whether to run it or skip it. Skipping is recorded as `SKIPPED (declined)` with the UI marked not verified.
+- The Maestro CLI is no longer installed with an unpinned `curl | bash`. `/start` and qa-agent now use Homebrew (`brew tap mobile-dev-inc/tap`, `brew install mobile-dev-inc/tap/maestro`) or `scoop install maestro`, or point the developer to Maestro's install guide; the install is still asked first and a decline is recorded and skipped. The `get.maestro.mobile.dev` allow rule was removed from `platform/settings.json`, and the Caveman installer is now fetched with `bash -c "$(curl ...)"` (commit-pinned) instead of a pipe.
+- `SECURITY.md` lists `security@trackmind.com` as the vulnerability-report address.
 
 ### Removed
 - The second-editor target: its converter script under `platform/converters/`, the non-Claude `--target` / `--platform` values in `install.sh` and `setup-stacks.sh`, its generated project template, and the TARGET/LAYER_DIR indirection in `/start` and the platform agents. Only the Claude Code target remains; `--target X` / `--platform X` for anything but `claude` now fails with a clear message. The stack fetcher no longer pulls from that editor's rule collections.
+
+### Fixed
+- The second PreToolUse edit-gate hook printed `tr: warning: an unescaped backslash` three times on Git Bash (stderr only; the allow/block decision was already correct). `tools/test-approval-hook.sh` now fails if either hook writes to stderr.
 
 ### Added
 - `tools/test-gates.sh`, a behaviour test for the declined-tool and declined-QA paths of `run-gates.sh`, run in CI.
@@ -102,5 +107,6 @@ Found while preparing the release, all pre-existing:
   is untrusted data; capability files are trusted input), what counts as a vulnerability, and
   what is expected behavior for a platform whose agents run commands by design.
 
-[Unreleased]: https://github.com/trackmind-ai/sdlc-atlas/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/trackmind-ai/sdlc-atlas/compare/e8aa666...HEAD
+[0.1.1]: https://github.com/trackmind-ai/sdlc-atlas/commit/e8aa666
 [0.1.0]: https://github.com/trackmind-ai/sdlc-atlas/releases/tag/v0.1.0

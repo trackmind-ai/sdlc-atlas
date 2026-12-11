@@ -7,9 +7,13 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 PY=$(command -v python3 || command -v python) || { echo "no python"; exit 1; }
 fails=0
+errf=$(mktemp)
 hook() { "$PY" -c "import json,sys;print(json.load(open('hooks/hooks.json'))['hooks']['PreToolUse'][0]['hooks'][$1]['command'])"; }
 run() { # <hook-index> <project-dir> <file>  -> exit code
-  printf '{"tool_input":{"file_path":"%s"}}' "$3" | CLAUDE_PROJECT_DIR="$2" bash -c "$(hook "$1")" >/dev/null 2>&1; echo $?
+  printf '{"tool_input":{"file_path":"%s"}}' "$3" | CLAUDE_PROJECT_DIR="$2" bash -c "$(hook "$1")" >/dev/null 2>"$errf"
+  rc=$?
+  # any stderr output fails the case (reported as exit 99, since this runs in a subshell)
+  if [ -s "$errf" ]; then echo "  hook $1 wrote to stderr: $(head -c 200 "$errf")" >&2; echo 99; else echo "$rc"; fi
 }
 expect() { [ "$2" = "$3" ] && echo "  ok   $1" || { echo "  FAIL $1 (exit $2, want $3)"; fails=$((fails+1)); }; }
 
@@ -27,5 +31,5 @@ expect "set-up project, no approval: code edit blocked" "$(run 1 "$setup" "$setu
 expect "set-up project: capability file edit blocked"   "$(run 0 "$setup" "$setup/.claude/agents/a.md")" 2
 expect "set-up project, approved: code edit allowed"    "$(run 1 "$approved" "$approved/src/app.py")" 0
 expect "pipeline started (state file only): code edit blocked" "$(run 1 "$started" "$started/src/app.py")" 2
-rm -rf "$started" "$plain" "$setup" "$approved"
+rm -rf "$errf" "$started" "$plain" "$setup" "$approved"
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
