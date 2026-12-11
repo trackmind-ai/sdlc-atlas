@@ -93,8 +93,14 @@ Load skill: `live-qa` — defines health-score rubric (Console 15% / Links 10% /
       claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@1.11.0
       ```
       ```bash
-      # Maestro MCP (mobile) — requires the Maestro CLI; installs it if absent
-      command -v maestro > /dev/null 2>&1 || curl -fsSL "https://get.maestro.mobile.dev" | bash
+      # Maestro MCP (mobile) - requires the Maestro CLI. Never pipe a download into a shell.
+      # macOS/Linux with Homebrew: brew tap mobile-dev-inc/tap && brew install mobile-dev-inc/tap/maestro
+      #   (if Homebrew asks for it: brew trust --formula mobile-dev-inc/tap/maestro)
+      # Windows: scoop install maestro
+      # No Homebrew/scoop: tell the developer to install it from
+      #   https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli
+      #   and, if they decline, record it in declined_tools.md and continue without it.
+      command -v maestro > /dev/null 2>&1 || echo "MAESTRO_CLI_MISSING"
       claude mcp add maestro -- maestro mcp
       ```
       **After adding a server, it does NOT attach to this running session** — MCP

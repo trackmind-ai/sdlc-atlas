@@ -21,7 +21,7 @@ Report privately through either channel:
 1. **GitHub Security Advisories** (preferred): open a draft advisory at
    `https://github.com/trackmind-ai/sdlc-atlas/security/advisories/new`. This keeps the report
    private until a fix is ready and gives us a structured place to coordinate disclosure.
-2. **Email**: `oss@trackmind.com` — include enough detail to reproduce: the command or agent
+2. **Email**: `security@trackmind.com` (or `oss@trackmind.com`) — include enough detail to reproduce: the command or agent
    invoked, the repository state or work-item content that triggered it, and what you observed
    versus what you expected.
 

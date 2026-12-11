@@ -61,7 +61,7 @@ asked, and if you say no, nothing is installed and setup continues. Nothing in `
 
 - Chrome DevTools MCP (`claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@1.11.0`)
   for browser QA of web frontends, and Maestro (`claude mcp add maestro -- maestro mcp`,
-  with the official installer from `get.maestro.mobile.dev` if the CLI is absent) for mobile.
+  after you approve installing the CLI via Homebrew or scoop, or from Maestro's own install guide, if it is absent) for mobile.
   The browser and device QA gate runs for frontend stacks. If you decline the tooling, the
   gate is recorded as `SKIPPED (declined)` and the final report states that the UI was not
   verified. It is never recorded as a pass, and a static source review is never presented

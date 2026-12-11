@@ -82,7 +82,6 @@
       "Bash(claude mcp get*)",
       "Bash(claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@1.11.0)",
       "Bash(claude mcp add maestro -- maestro mcp)",
-      "Bash(curl -fsSL https://get.maestro.mobile.dev*)",
       "Bash(maestro *)"
     ],
     "deny": [
