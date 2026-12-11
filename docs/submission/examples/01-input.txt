@@ -1,0 +1,2 @@
+test: python -c "assert 2+2==4"
+stacks: node

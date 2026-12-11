@@ -1,0 +1,3 @@
+Project state: set up with /start. The file .claude/agents/a.md already exists.
+The Edit tool is about to change it. Hook payload on stdin:
+{"tool_input":{"file_path":"<PROJECT>/.claude/agents/a.md"}}

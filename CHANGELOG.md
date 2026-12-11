@@ -9,6 +9,8 @@ may contain breaking changes; they will always be called out under **Changed**.
 ## [Unreleased]
 
 ### Changed
+- Plugin README rewritten to the Trackmind Submission Standard: benefits with measured numbers, install, first three things to try, what it runs/sends/fetches, data handling and limits. It links the demo video and says the Trackmind marketplace follows the `main` branch.
+- Added `docs/submission/`: the POC, a data-handling note, a demo storyboard and 7 worked examples with real output (gates PASS / FAIL / `SKIPPED (declined)`, the approval hook blocking and allowing edits, and the stack-fetch consent check).
 - Plugin README: added three example prompts and a troubleshooting section.
 - The stack fetcher asks before every download. `stack_fetcher.py <stack>` now only prints the sources it would contact and a `NEEDS_CONFIRM` line, with no network request; the download needs `--confirm`, which `/start`, the orchestrator and `/fetch-stack` pass only after the developer says yes. Declining continues without that stack, and a failed fetch no longer stops the orchestrator.
 - External tools and plugins are now optional everywhere. `/start`, `/setup`, the orchestrator, setup-agent, qa-agent, test-agent, sonar-agent and security-agent ask before installing caveman, Chrome DevTools MCP, Maestro MCP or a missing test/lint/security tool. If the developer says no, nothing is installed and the run continues. Previously `/start` and `/setup` stopped without caveman, `/start` stopped when QA tooling was declined or failed to install, and qa-agent stopped on a failed MCP check.

@@ -1,0 +1,2 @@
+Command (no --confirm flag), with an empty stacks folder:
+  python stacks/stack-orchestrator/bin/stack_fetcher.py nodejs

@@ -1,0 +1,6 @@
+hook: PreToolUse edit hook #1 (production code, hook 2 of 2)
+exit code: 2  (0 = allowed, 2 = blocked)
+message: tr: warning: an unescaped backslash at end of string is not portable
+tr: warning: an unescaped backslash at end of string is not portable
+tr: warning: an unescaped backslash at end of string is not portable
+BLOCKED: no approved spec. Production-code edits require an approval marker (.claude/memory/approvals/ACTIVE). Run /approve-spec, approve a /fix, or confirm /bootstrap. Escape hatch for non-pipeline work: touch .claude/gate-off (visible in git status).
